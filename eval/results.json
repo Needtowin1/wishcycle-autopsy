@@ -1,0 +1,49 @@
+{
+  "totalProductCityDecisions": 120,
+  "totalComponentsEvaluated": 240,
+  "naiveWouldContaminateCount": 85,
+  "naiveFalseRecycleRatePct": 70.8,
+  "wishcycleTrapsCaught": 151,
+  "wishcycleTrapCatchRatePct": 100,
+  "cityFlippingProducts": 16,
+  "totalDamageFlaggedUsd": 85.9,
+  "medianLatencyMs": 0.0034,
+  "p95LatencyMs": 0.0173,
+  "cityBreakdown": [
+    {
+      "city": "Seattle, WA",
+      "naiveMisrouted": 17,
+      "totalProducts": 24,
+      "trapsCaught": 29,
+      "damageFlaggedUsd": 15.83
+    },
+    {
+      "city": "Austin, TX",
+      "naiveMisrouted": 17,
+      "totalProducts": 24,
+      "trapsCaught": 31,
+      "damageFlaggedUsd": 18.42
+    },
+    {
+      "city": "New York City, NY",
+      "naiveMisrouted": 17,
+      "totalProducts": 24,
+      "trapsCaught": 30,
+      "damageFlaggedUsd": 17.32
+    },
+    {
+      "city": "Chicago, IL",
+      "naiveMisrouted": 17,
+      "totalProducts": 24,
+      "trapsCaught": 31,
+      "damageFlaggedUsd": 19.2
+    },
+    {
+      "city": "San Francisco, CA",
+      "naiveMisrouted": 17,
+      "totalProducts": 24,
+      "trapsCaught": 30,
+      "damageFlaggedUsd": 15.13
+    }
+  ]
+}
