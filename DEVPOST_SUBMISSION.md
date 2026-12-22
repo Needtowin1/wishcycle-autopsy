@@ -40,7 +40,7 @@
 ---
 
 ## 4. Working Demo
-- **Live URL:** *(Deploy `wishcycle-autopsy/` to Vercel — `vercel.json` is pre-configured — and paste URL here!)*
+- **Live URL:** https://wishcycle-autopsy.vercel.app/
 - **Zero-Friction Judge Instructions:** No login or API key needed. Open the page and immediately see a live **42 (F)** dorm kitchen bin autopsy. Click any of the **3 AI Trace cards** to see our Responsible AI guardrails in action, switch cities (`SEA / ATX / NYC / CHI / SFO`), click **`Fix My Bin (42 → 100)`**, explore **`Cities & Leaderboard`**, play the **30-second Trap Quiz**, and inspect **`A/B Benchmark`**. Optionally click **`AI Key`** in the top bar to scan your own photo live with Gemini/Claude/OpenAI.
 
 ---
@@ -54,7 +54,7 @@ Upload both verified PNGs directly from `wishcycle-autopsy/screenshots/`:
 ---
 
 ## 6. Source Code
-- **GitHub Repository:** *(Push `wishcycle-autopsy/` to a public GitHub repo — MIT `LICENSE`, `README.md`, `.env.example`, `vercel.json`, tests, and benchmark already included!)*
+- **GitHub Repository:** https://github.com/Needtowin1/wishcycle-autopsy
 - **Tech Stack:** React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Lucide Icons · Native HTML5 Canvas (Share Card PNG) · Node Test Runner (`tsx`) · Gemini / Claude / OpenAI REST APIs · Open Food Facts API v3.
 
 ---
