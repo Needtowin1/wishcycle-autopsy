@@ -1,5 +1,6 @@
 import { CheckCircle2, Flame, AlertTriangle, Trash2, MapPin, ShieldCheck, Wrench } from 'lucide-react';
 import { BinVerdict, ComponentAutopsy, ProductAutopsy } from '../core/types.ts';
+import { PixelItemSprite } from './PixelArt.tsx';
 
 interface AutopsyGraphProps {
   autopsy: ProductAutopsy;
@@ -145,10 +146,27 @@ export function AutopsyGraph({ autopsy, selectedCompId, onSelectComp, onToggleFi
         </div>
       </div>
 
-      {/* Interactive SVG Node-Link Diagram */}
-      <div className="relative w-full overflow-x-auto">
-        <div className="min-w-[600px]">
-          <svg viewBox="0 0 720 280" className="h-[260px] w-full select-none sm:h-[280px]">
+      {/* Interactive Isometric Sprite + Node-Link Diagram */}
+      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center">
+        {/* Adorable Isometric Pixel Pedestal */}
+        <div className="pixel-card flex shrink-0 flex-row items-center gap-3 bg-[#121626] p-3 sm:w-44 sm:flex-col sm:justify-center sm:text-center">
+          <div className="animate-pixel-bounce flex items-center justify-center border-2 border-[#353f63] bg-[#1b2238] p-2">
+            <PixelItemSprite product={autopsy.product} size={74} />
+          </div>
+          <div className="min-w-0">
+            <div className="font-pixel text-[9px] text-amber-300 uppercase">SPECIMEN</div>
+            <div className="mt-0.5 truncate text-xs font-bold text-white" title={autopsy.product.name}>
+              {autopsy.product.name}
+            </div>
+            <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+              {autopsy.totalWeightGrams}g · {parts.length} parts
+            </div>
+          </div>
+        </div>
+
+        <div className="min-w-0 flex-1 overflow-x-auto">
+          <div className="min-w-[540px]">
+          <svg viewBox="0 0 720 280" className="h-[250px] w-full select-none sm:h-[268px]">
             <defs>
               <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -279,6 +297,7 @@ export function AutopsyGraph({ autopsy, selectedCompId, onSelectComp, onToggleFi
               );
             })}
           </svg>
+          </div>
         </div>
       </div>
 

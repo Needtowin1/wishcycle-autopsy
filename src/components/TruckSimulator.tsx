@@ -1,5 +1,6 @@
 import { AlertOctagon, CheckCircle2, Flame, TrendingDown, Truck } from 'lucide-react';
 import { TruckSimulationResult } from '../core/types.ts';
+import { PixelTruckSprite } from './PixelArt.tsx';
 
 interface TruckSimulatorProps {
   sim: TruckSimulationResult;
@@ -31,24 +32,29 @@ export function TruckSimulator({ sim, cityName, households, onHouseholdsChange }
           };
 
   return (
-    <div className={`panel rounded-2xl p-5 ${sim.verdict === 'REJECTED_LANDFILL' ? 'panel-glow-crimson' : sim.verdict === 'CLEAN_BALE' ? 'panel-glow-emerald' : ''}`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <Truck className="h-4 w-4 text-emerald-400" />
-            <h3 className="text-sm font-semibold tracking-wide text-slate-200 uppercase">
-              Truckload Ripple Simulator
-            </h3>
-            <span className="rounded-full border border-purple-400/35 bg-purple-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-purple-200">
-              SIM · {sim.runs.toLocaleString()} RUNS
-            </span>
+    <div className={`panel rounded-md p-5 ${sim.verdict === 'REJECTED_LANDFILL' ? 'panel-glow-crimson' : sim.verdict === 'CLEAN_BALE' ? 'panel-glow-emerald' : ''}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5">
+          <div className="pixel-card flex items-center justify-center bg-[#121626] p-2">
+            <PixelTruckSprite verdict={sim.verdict} fire={sim.fireEventRisk} size={78} />
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            What happens if <strong className="text-white">{households}</strong> dorms/apartments in {cityName} copy your exact bin?
-          </p>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Truck className="h-4 w-4 text-emerald-400" />
+              <h3 className="font-pixel text-xs font-bold tracking-wide text-slate-100 uppercase">
+                Truckload Ripple Sim
+              </h3>
+              <span className="border-2 border-[#090c16] bg-purple-500/25 px-2 py-0.5 font-pixel text-[9px] font-bold text-purple-200">
+                {sim.runs.toLocaleString()} RUNS
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-slate-300">
+              What happens if <strong className="text-amber-300">{households}</strong> dorms/apartments in {cityName} copy your bin?
+            </p>
+          </div>
         </div>
 
-        <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-bold ${badge.bg}`}>
+        <span className={`inline-flex items-center gap-1.5 border-2 border-[#090c16] px-3 py-1 font-pixel text-[10px] font-bold ${badge.bg}`} style={{ boxShadow: '2px 2px 0 #090c16' }}>
           {badge.icon}
           {badge.text}
         </span>

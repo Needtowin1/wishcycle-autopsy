@@ -17,6 +17,10 @@ export function ScoreGauge({ score, grade, label = 'Clean-Stream Score', size = 
   const color =
     score >= 88 ? '#10b981' : score >= 72 ? '#f59e0b' : score >= 55 ? '#fb923c' : '#f43f5e';
 
+  const rankTitle =
+    score >= 95 ? 'ECO LEGEND' : score >= 85 ? 'SORT PRO' : score >= 70 ? 'CLEAN-ISH' : score >= 50 ? 'WISH-CYCLER' : 'BIN BOSS!';
+  const filledBlocks = Math.round((pct / 100) * 10);
+
   return (
     <div className="flex flex-col items-center">
       <div className="relative" style={{ width: size, height: size }}>
@@ -25,9 +29,9 @@ export function ScoreGauge({ score, grade, label = 'Clean-Stream Score', size = 
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            fill="none"
-            stroke="rgba(148, 163, 184, 0.16)"
-            strokeWidth={stroke}
+            fill="#101423"
+            stroke="#2c3556"
+            strokeWidth={stroke + 2}
           />
           <circle
             cx={size / 2}
@@ -38,24 +42,36 @@ export function ScoreGauge({ score, grade, label = 'Clean-Stream Score', size = 
             strokeWidth={stroke}
             strokeDasharray={circumference}
             strokeDashoffset={offset}
-            strokeLinecap="round"
+            strokeLinecap="butt"
             style={{
-              transition: 'stroke-dashoffset 500ms cubic-bezier(0.22, 1, 0.36, 1)',
-              filter: `drop-shadow(0 0 8px ${color}88)`,
+              transition: 'stroke-dashoffset 500ms steps(12, end)',
+              filter: `drop-shadow(0 0 6px ${color}88)`,
             }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-4xl font-extrabold tracking-tight text-white">{score}</span>
+          <span className="font-arcade text-2xl font-bold tracking-tight text-white">{score}</span>
           <span
-            className="mt-0.5 rounded-full px-2 py-0.5 font-mono text-xs font-bold"
-            style={{ backgroundColor: `${color}26`, color }}
+            className="mt-1.5 border-2 border-[#090c16] px-2 py-0.5 font-pixel text-[10px] font-bold"
+            style={{ backgroundColor: color, color: '#090c16', boxShadow: '2px 2px 0 #090c16' }}
           >
-            GRADE {grade}
+            {grade}
           </span>
         </div>
       </div>
-      <span className="mt-2 text-xs font-medium tracking-wide text-slate-400 uppercase">{label}</span>
+      {/* Chunky 10-block arcade HP/Purity meter */}
+      <div className="mt-2.5 flex gap-0.5">
+        {Array.from({ length: 10 }, (_, idx) => (
+          <div
+            key={idx}
+            className="h-2 w-2.5 border border-[#090c16]"
+            style={{ backgroundColor: idx < filledBlocks ? color : '#222a44' }}
+          />
+        ))}
+      </div>
+      <span className="mt-1.5 font-pixel text-[9.5px] font-bold tracking-wide text-slate-300 uppercase">
+        {rankTitle} · {label}
+      </span>
     </div>
   );
 }

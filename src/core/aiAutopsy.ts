@@ -440,13 +440,13 @@ export const CACHED_VISION_SCENARIOS: CachedVisionScenario[] = [
   },
   {
     id: 'shampoo-pump-bottle',
-    label: 'Conditioner Pump Bottle',
-    sceneHint: 'Recyclable bottle + hidden steel spring pump + shrink wrap',
+    label: 'Pumpkin Pump Bottle',
+    sceneHint: 'Pumpkin soap dispenser + hidden steel spring + shrink wrap',
     accent: 'rose',
     modelName: 'gemini-2.5-flash (cached trace)',
     latencyMs: 805,
     rawModelPayload: {
-      productName: 'Botanical Conditioner Bottle (Pump)',
+      productName: 'Pumpkin Spice Hand Soap Pump Bottle',
       brand: 'Salon Brand',
       category: 'Personal Care',
       naiveClassLabel: 'plastic',

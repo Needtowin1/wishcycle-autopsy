@@ -2,6 +2,7 @@ import { Download, Flame, Trophy, Users } from 'lucide-react';
 import { useState } from 'react';
 import { CITIES } from '../core/cities.ts';
 import { BinSummary, LeaderboardEntry } from '../core/types.ts';
+import { MiniBlockAvatar } from './PixelArt.tsx';
 import { downloadShareCardPng } from './ShareCard.ts';
 
 interface LeaderboardPanelProps {
@@ -104,9 +105,10 @@ export function LeaderboardPanel({ entries, userBin, groupName, onSaveUserScore 
                     {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}
                   </td>
                   <td className="py-2.5 pr-3">
-                    <div className="flex items-center gap-2">
-                      <span className={entry.isUser ? 'text-emerald-200' : 'text-slate-100'}>{entry.name}</span>
-                      <span className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9.5px] text-slate-400">
+                    <div className="flex items-center gap-2.5">
+                      <MiniBlockAvatar seed={entry.id + entry.name} size={26} />
+                      <span className={entry.isUser ? 'font-bold text-emerald-200' : 'text-slate-100'}>{entry.name}</span>
+                      <span className="border border-[#353f63] bg-[#121626] px-1.5 py-0.5 font-pixel text-[8.5px] text-slate-300">
                         {entry.groupType}
                       </span>
                     </div>

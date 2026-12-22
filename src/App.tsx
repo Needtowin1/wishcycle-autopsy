@@ -25,6 +25,7 @@ import { AutopsyGraph } from './components/AutopsyGraph.tsx';
 import { BenchmarkPanel } from './components/BenchmarkPanel.tsx';
 import { CityBattle } from './components/CityBattle.tsx';
 import { LeaderboardPanel } from './components/LeaderboardPanel.tsx';
+import { PixelItemSprite, RobloxMascot } from './components/PixelArt.tsx';
 import { ScoreGauge } from './components/ScoreGauge.tsx';
 import { TrapQuiz } from './components/TrapQuiz.tsx';
 import { TruckSimulator } from './components/TruckSimulator.tsx';
@@ -348,9 +349,9 @@ export default function App() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-white">WishCycle Autopsy</h1>
-                <span className="hidden rounded-full border border-purple-400/35 bg-purple-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-purple-200 sm:inline-block">
-                  SLAY HACKS 2026
+                <h1 className="font-pixel text-sm font-bold tracking-tight text-white sm:text-base">WishCycle Autopsy</h1>
+                <span className="hidden border-2 border-[#090c16] bg-purple-400 px-2 py-0.5 font-pixel text-[9px] font-bold text-[#090c16] sm:inline-block" style={{ boxShadow: '2px 2px 0 #090c16' }}>
+                  SLAY HACKS 26
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">Multimodal Vision AI · Guardrailed Rules · MRF Ripple Lab</p>
@@ -431,12 +432,19 @@ export default function App() {
             {/* Hero Score Banner */}
             <section className="panel rounded-2xl p-5">
               <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-col items-center gap-5 sm:flex-row">
-                  <ScoreGauge
-                    score={binSummary.cleanStreamScore}
-                    grade={binSummary.grade}
-                    label={`${binSummary.city.name} Bin Score`}
-                  />
+                <div className="flex flex-col items-center gap-4 sm:flex-row">
+                  <div className="flex items-center gap-3">
+                    <div className="pixel-card flex flex-col items-center bg-[#121626] px-2.5 pt-2 pb-1.5">
+                      <RobloxMascot score={binSummary.cleanStreamScore} fireHazard={binSummary.fireHazardCount > 0} size={82} />
+                      <span className="mt-1 font-pixel text-[8.5px] font-bold text-amber-300">BINNY BOT</span>
+                    </div>
+                    <ScoreGauge
+                      score={binSummary.cleanStreamScore}
+                      grade={binSummary.grade}
+                      label={`${binSummary.city.shortTag} SCORE`}
+                      size={136}
+                    />
+                  </div>
                   <div className="text-center sm:text-left">
                     <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-2.5 py-0.5 font-mono text-[10.5px] text-slate-300">
                       {binSummary.city.agency} · {binSummary.city.rejectionThresholdPct}% truck cap
@@ -460,15 +468,15 @@ export default function App() {
                       <button
                         type="button"
                         onClick={allFixed ? handleUndoAllFixes : handleFixEntireBin}
-                        className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+                        className={`pixel-btn inline-flex items-center gap-1.5 px-4 py-2 font-pixel text-[11px] font-bold ${
                           allFixed
-                            ? 'border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700'
-                            : 'bg-emerald-500 text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.35)] hover:bg-emerald-400'
+                            ? 'bg-slate-700 text-slate-100'
+                            : 'bg-emerald-400 text-[#090c16]'
                         }`}
                       >
                         {allFixed ? (
                           <>
-                            <RotateCcw className="h-3.5 w-3.5" /> Undo Fixes (Back to {binSummary.unpreppedScore})
+                            <RotateCcw className="h-3.5 w-3.5" /> Undo Fixes ({binSummary.unpreppedScore})
                           </>
                         ) : (
                           <>
@@ -479,21 +487,21 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(DEFAULT_DEMO_BIN, '0818290014231')}
-                        className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500"
+                        className="pixel-btn bg-[#242d49] px-3 py-2 font-pixel text-[10px] font-bold text-slate-100"
                       >
                         Dorm Bin
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(CLEAN_DORM_BIN, '0049000042566')}
-                        className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-emerald-300 hover:border-emerald-500/50"
+                        className="pixel-btn bg-[#113d34] px-3 py-2 font-pixel text-[10px] font-bold text-emerald-200"
                       >
                         Clean Bin
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(NIGHTMARE_BIN, '0099999000707')}
-                        className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:border-rose-400"
+                        className="pixel-btn bg-[#4c1224] px-3 py-2 font-pixel text-[10px] font-bold text-rose-200"
                       >
                         Nightmare Bin
                       </button>
@@ -635,27 +643,46 @@ export default function App() {
 
                       {aiError && <p className="text-xs text-rose-300">{aiError}</p>}
 
-                      <div className="grid gap-2 sm:grid-cols-3">
-                        {CACHED_VISION_SCENARIOS.map((sc) => (
-                          <button
-                            key={sc.id}
-                            type="button"
-                            onClick={() => handleLoadCachedVision(sc.id)}
-                            className={`rounded-xl border p-2.5 text-left transition ${
-                              selectedBarcode === `VIS-${sc.id}`
-                                ? 'border-purple-400 bg-purple-500/18'
-                                : 'border-slate-800 bg-slate-900/75 hover:border-purple-400/50'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-xs font-bold text-white">{sc.label}</span>
-                              <span className="rounded bg-purple-500/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-purple-200">
-                                AI TRACE
-                              </span>
-                            </div>
-                            <p className="mt-1 text-[10.5px] leading-snug text-slate-400">{sc.sceneHint}</p>
-                          </button>
-                        ))}
+                      <div className="grid gap-2.5 sm:grid-cols-3">
+                        {CACHED_VISION_SCENARIOS.map((sc) => {
+                          const previewProduct: Product = {
+                            barcode: `VIS-${sc.id}`,
+                            name: sc.label,
+                            brand: '',
+                            category: 'Takeout & Food',
+                            origin: 'CACHED_AI',
+                            naiveClassLabel: 'plastic',
+                            naiveSaysRecycleWhole: true,
+                            components: [],
+                            trapSummary: '',
+                            sourceNote: '',
+                          };
+                          return (
+                            <button
+                              key={sc.id}
+                              type="button"
+                              onClick={() => handleLoadCachedVision(sc.id)}
+                              className={`pixel-btn flex items-center gap-2.5 p-2.5 text-left ${
+                                selectedBarcode === `VIS-${sc.id}`
+                                  ? 'border-purple-300 bg-purple-500/25'
+                                  : 'border-[#353f63] bg-[#121626] hover:border-purple-400/70'
+                              }`}
+                            >
+                              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#2a3354] bg-[#1c233a]">
+                                <PixelItemSprite product={previewProduct} size={40} />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="truncate font-pixel text-[10px] font-bold text-white">{sc.label}</span>
+                                </div>
+                                <span className="mt-0.5 inline-block border border-purple-400/40 bg-purple-500/20 px-1 py-0.5 font-pixel text-[7.5px] font-bold text-purple-200">
+                                  AI TRACE
+                                </span>
+                                <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-slate-400">{sc.sceneHint}</p>
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -888,16 +915,21 @@ export default function App() {
                             setSelectedBarcode(item.barcode);
                             setSelectedCompId(null);
                           }}
-                          className="min-w-0 flex-1 text-left"
+                          className="flex min-w-0 flex-1 items-center gap-2 text-left"
                         >
-                          <div className="truncate text-xs font-semibold text-white">{autopsy.product.name}</div>
-                          <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px]">
-                            <span className={autopsy.currentScore >= 88 ? 'text-emerald-400' : autopsy.currentScore >= 65 ? 'text-amber-300' : 'text-rose-400'}>
-                              {autopsy.currentScore} ({autopsy.currentGrade})
-                            </span>
-                            <span className="text-slate-500">
-                              {totalQtyDamageUsd > 0 ? `$${totalQtyDamageUsd.toFixed(2)} risk` : 'clean'}
-                            </span>
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#353f63] bg-[#121626]">
+                            <PixelItemSprite product={autopsy.product} size={24} />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-xs font-semibold text-white">{autopsy.product.name}</div>
+                            <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px]">
+                              <span className={autopsy.currentScore >= 88 ? 'text-emerald-400' : autopsy.currentScore >= 65 ? 'text-amber-300' : 'text-rose-400'}>
+                                {autopsy.currentScore} ({autopsy.currentGrade})
+                              </span>
+                              <span className="text-slate-500">
+                                {totalQtyDamageUsd > 0 ? `$${totalQtyDamageUsd.toFixed(2)} risk` : 'clean'}
+                              </span>
+                            </div>
                           </div>
                         </button>
                         <div className="flex shrink-0 items-center gap-1">
