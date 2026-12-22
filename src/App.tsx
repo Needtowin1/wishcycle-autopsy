@@ -468,7 +468,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={allFixed ? handleUndoAllFixes : handleFixEntireBin}
-                        className={`pixel-btn inline-flex items-center gap-1.5 px-4 py-2 font-pixel text-[11px] font-bold ${
+                        className={`pixel-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 font-pixel text-[10px] font-bold ${
                           allFixed
                             ? 'bg-slate-700 text-slate-100'
                             : 'bg-emerald-400 text-[#090c16]'
@@ -476,34 +476,34 @@ export default function App() {
                       >
                         {allFixed ? (
                           <>
-                            <RotateCcw className="h-3.5 w-3.5" /> Undo Fixes ({binSummary.unpreppedScore})
+                            <RotateCcw className="h-3.5 w-3.5" /> Undo ({binSummary.unpreppedScore})
                           </>
                         ) : (
                           <>
-                            <Wand2 className="h-3.5 w-3.5" /> Fix My Bin ({binSummary.cleanStreamScore} → 100)
+                            <Wand2 className="h-3.5 w-3.5" /> Fix My Bin ({binSummary.cleanStreamScore}→100)
                           </>
                         )}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(DEFAULT_DEMO_BIN, '0818290014231')}
-                        className="pixel-btn bg-[#242d49] px-3 py-2 font-pixel text-[10px] font-bold text-slate-100"
+                        className="pixel-btn whitespace-nowrap bg-[#242d49] px-2.5 py-2 font-pixel text-[9.5px] font-bold text-slate-100"
                       >
                         Dorm Bin
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(CLEAN_DORM_BIN, '0049000042566')}
-                        className="pixel-btn bg-[#113d34] px-3 py-2 font-pixel text-[10px] font-bold text-emerald-200"
+                        className="pixel-btn whitespace-nowrap bg-[#113d34] px-2.5 py-2 font-pixel text-[9.5px] font-bold text-emerald-200"
                       >
                         Clean Bin
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLoadPreset(NIGHTMARE_BIN, '0099999000707')}
-                        className="pixel-btn bg-[#4c1224] px-3 py-2 font-pixel text-[10px] font-bold text-rose-200"
+                        className="pixel-btn whitespace-nowrap bg-[#4c1224] px-2.5 py-2 font-pixel text-[9.5px] font-bold text-rose-200"
                       >
-                        Nightmare Bin
+                        Nightmare
                       </button>
                     </div>
                   </div>

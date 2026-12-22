@@ -69,8 +69,8 @@ export function ScoreGauge({ score, grade, label = 'Clean-Stream Score', size = 
           />
         ))}
       </div>
-      <span className="mt-1.5 font-pixel text-[9.5px] font-bold tracking-wide text-slate-300 uppercase">
-        {rankTitle} · {label}
+      <span className="mt-1.5 whitespace-nowrap font-pixel text-[9px] font-bold tracking-wide text-slate-300 uppercase">
+        {rankTitle}
       </span>
     </div>
   );

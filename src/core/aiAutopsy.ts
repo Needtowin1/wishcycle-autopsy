@@ -397,7 +397,7 @@ export const CACHED_VISION_SCENARIOS: CachedVisionScenario[] = [
   },
   {
     id: 'rotisserie-clamshell',
-    label: 'Rotisserie Chicken Clamshell',
+    label: 'Chicken Clamshell',
     sceneHint: 'Clear dome + carbon-black hot tray + sticky oil residue',
     accent: 'amber',
     modelName: 'gemini-2.5-flash (cached trace)',

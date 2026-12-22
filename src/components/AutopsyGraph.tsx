@@ -149,16 +149,16 @@ export function AutopsyGraph({ autopsy, selectedCompId, onSelectComp, onToggleFi
       {/* Interactive Isometric Sprite + Node-Link Diagram */}
       <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* Adorable Isometric Pixel Pedestal */}
-        <div className="pixel-card flex shrink-0 flex-row items-center gap-3 bg-[#121626] p-3 sm:w-44 sm:flex-col sm:justify-center sm:text-center">
+        <div className="pixel-card flex shrink-0 flex-row items-center gap-3 overflow-hidden bg-[#121626] p-3 sm:w-44 sm:flex-col sm:justify-center sm:text-center">
           <div className="animate-pixel-bounce flex items-center justify-center border-2 border-[#353f63] bg-[#1b2238] p-2">
             <PixelItemSprite product={autopsy.product} size={74} />
           </div>
-          <div className="min-w-0">
+          <div className="w-full min-w-0">
             <div className="font-pixel text-[9px] text-amber-300 uppercase">SPECIMEN</div>
-            <div className="mt-0.5 truncate text-xs font-bold text-white" title={autopsy.product.name}>
+            <div className="mt-0.5 line-clamp-2 break-words text-[11px] font-bold leading-snug text-white" title={autopsy.product.name}>
               {autopsy.product.name}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+            <div className="mt-1 font-mono text-[10px] text-slate-400">
               {autopsy.totalWeightGrams}g · {parts.length} parts
             </div>
           </div>
